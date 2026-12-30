@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('ferriflash-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>FerriFlash — Grabador de imágenes de SO ultrarrápido en Rust</title>
+  <meta name="description" content="FerriFlash es un grabador de imágenes de sistema operativo multiplataforma escrito 100% en Rust seguro en memoria: verificación SHA-256, descompresión al vuelo, 16 formatos y 6 temas.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="FerriFlash">
+        <svg class="brand-logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#c2410c"/>
+          <polygon points="16,4.5 26.5,10.5 16,16.5 5.5,10.5" fill="#ff9860"/>
+          <polygon points="17.2,6.4 12.2,11.2 15.6,11.2 14.4,14.8 19.6,10 16.2,10" fill="#fffbf5"/>
+          <polygon points="5.5,14 16,19.5 26.5,14 26.5,17.5 16,23 5.5,17.5" fill="#fdba74"/>
+          <polygon points="5.5,20.5 16,26 26.5,20.5 26.5,23.5 16,29 5.5,23.5" fill="#fff7ed"/>
+        </svg>
+        <span class="brand-name">FerriFlash</span>
+        <span class="version-pill">v0.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#caracteristicas" data-i18n="nav.features">Características</a>
+        <a href="#capturas" data-i18n="nav.screenshots">Capturas</a>
+        <a href="#seguridad" data-i18n="nav.safety">Seguridad</a>
+        <a href="#formatos" data-i18n="nav.formats">Formatos y Temas</a>
+        <a href="#empezar" data-i18n="nav.start">Empezar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema visual" title="Auto / Dark / Light">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label" class="theme-label">Auto</span>
+        </button>
+        <a href="#empezar" class="btn btn-primary btn-sm" data-i18n="nav.download">Empezar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-badge">
+            <span class="dot"></span>
+            <span data-i18n="hero.badge">100% Rust nativo • Sin Electron • Verificación SHA-256</span>
+          </div>
+          <h1 data-i18n-html="hero.title">Graba imágenes de SO con <span class="gradient-text">velocidad nativa</span> y cero sustos.</h1>
+          <p class="hero-lead" data-i18n-html="hero.lead">
+            <strong>FerriFlash</strong> sustituye las pesadas aplicaciones basadas en navegador por un binario nativo en Rust: grabación multi-destino en streaming, verificación byte a byte con SHA-256, descompresión al vuelo y protección real contra borrado accidental de discos del sistema.
+          </p>
+          <div class="hero-cta">
+            <a href="#empezar" class="btn btn-primary" data-i18n="hero.ctaStart">Compilar y ejecutar</a>
+            <a href="#capturas" class="btn btn-secondary" data-i18n="hero.ctaShots">Ver capturas reales</a>
+            <a href="#formatos" class="btn btn-secondary" data-i18n="hero.ctaFormats">Explorar formatos</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt data-i18n="metrics.formats">Formatos</dt>
+              <dd>16</dd>
+            </div>
+            <div>
+              <dt data-i18n="metrics.verify">Verificación</dt>
+              <dd>SHA-256</dd>
+            </div>
+            <div>
+              <dt data-i18n="metrics.themes">Temas</dt>
+              <dd>6</dd>
+            </div>
+            <div>
+              <dt data-i18n="metrics.langs">Idiomas</dt>
+              <dd>ES · EN · CA</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="Vistas de FerriFlash">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-shot="assets/shot-main.png" data-caption-key="showcase.main" data-i18n="showcase.tabMain">Flujo 3 pasos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-shot="assets/shot-settings.png" data-caption-key="showcase.settings" data-i18n="showcase.tabSettings">Ajustes y Temas</button>
+          </div>
+          <figure class="showcase-frame">
+            <button type="button" class="lightbox-trigger" data-lightbox-src="assets/shot-main.png" aria-label="Ampliar captura de FerriFlash">
+              <img id="hero-shot-img" src="assets/shot-main.png" alt="Interfaz principal de FerriFlash con flujo de 3 pasos" width="800" height="480">
+            </button>
+            <figcaption id="hero-shot-caption" data-i18n="showcase.main">
+              Flujo limpio en 3 tarjetas: Origen, Destino y Grabación con iconos vectoriales animados y barra de título integrada.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO -->
+    <section id="caracteristicas" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="feat.kicker">ARQUITECTURA NATIVA</span>
+          <h2 data-i18n="feat.title">Todo lo que necesitas para grabar USB y tarjetas SD con confianza</h2>
+          <p class="section-sub" data-i18n="feat.sub">Diseñado desde cero en Rust con egui y AnimateIcons para ofrecer respuesta instantánea, consumo mínimo de memoria y seguridad en cada escritura.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="card-tag">01 · STREAMING &amp; SHA-256</div>
+            <h3 data-i18n="feat.f1.title">Escritura por bloques de 1 MiB con validación criptográfica</h3>
+            <p data-i18n="feat.f1.desc">Calcula la huella SHA-256 mientras escribe en uno o varios destinos simultáneamente, sincroniza cachés del kernel y relee el dispositivo para garantizar que cada byte grabado coincide exactamente con la imagen original.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag">02 · PROTECCIÓN</div>
+            <h3 data-i18n="feat.f2.title">Escudo anti-borrado de discos del sistema</h3>
+            <p data-i18n="feat.f2.desc">Oculta los discos del sistema por defecto, bloquea unidades protegidas contra escritura o demasiado pequeñas y exige confirmación explícita en unidades mayores de 128 GB.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag">03 · DESCOMPRESIÓN</div>
+            <h3 data-i18n="feat.f3.title">Descompresión pura en Rust y URLs remotas</h3>
+            <p data-i18n="feat.f3.desc">Abre directamente archivos .gz, .bz2, .xz y .zip sin librerías C externas, clona unidades físicas o descarga imágenes desde HTTP/HTTPS con soporte para autenticación básica.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-tag">04 · INTERFAZ</div>
+            <h3 data-i18n="feat.f4.title">6 temas oscuros y claros + 3 idiomas</h3>
+            <p data-i18n="feat.f4.desc">Elige entre Ferri, Nordic Slate y Emerald en versión oscura o clara con conmutación rápida desde la cabecera, y cambia al instante entre Español, Inglés y Catalán.</p>
+          </article>
+
+          <article class="bento-card bento-wide reveal">
+            <div class="card-tag">05 · MULTIPLATAFORMA</div>
+            <h3 data-i18n="feat.f5.title">Linux (Wayland y X11), macOS y Windows con ventana sin bordes</h3>
+            <p data-i18n="feat.f5.desc">Detección nativa de discos en cada sistema operativo, iconos vectoriales animados con 0% de CPU en reposo, ventana sin bordes arrastrable con controles integrados y registro automático de icono en escritorios Wayland.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="capturas" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="gal.kicker">INTERFAZ REAL</span>
+          <h2 data-i18n="gal.title">Un espacio de trabajo cálido, técnico y sin distracciones</h2>
+          <p class="section-sub" data-i18n="gal.sub">Haz clic en cualquier captura para inspeccionarla a tamaño completo.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card reveal">
+            <button type="button" class="lightbox-trigger" data-lightbox-src="assets/shot-main.png" aria-label="Ver captura principal">
+              <img src="assets/shot-main.png" alt="Pantalla principal de FerriFlash" width="800" height="480" loading="lazy">
+            </button>
+            <figcaption data-i18n="gal.c1">Flujo guiado en tres pasos con arrastrar y soltar, detección automática de unidades e indicadores de estado.</figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <button type="button" class="lightbox-trigger" data-lightbox-src="assets/shot-settings.png" aria-label="Ver ventana de ajustes">
+              <img src="assets/shot-settings.png" alt="Ventana de ajustes y temas de FerriFlash" width="800" height="480" loading="lazy">
+            </button>
+            <figcaption data-i18n="gal.c2">Panel de Ajustes con selector de los 6 temas, opciones de validación/desmontaje y pestaña Acerca de con licencias.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY & PERFORMANCE -->
+    <section id="seguridad" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="perf.kicker">INGENIERÍA EN RUST</span>
+          <h2 data-i18n="perf.title">Rápido, ligero y predecible sin motor Chromium</h2>
+        </div>
+
+        <div class="perf-grid">
+          <div class="perf-card reveal">
+            <div class="perf-metric">0 MB</div>
+            <h3 data-i18n="perf.p1.title">Sin runtime de navegador</h3>
+            <p data-i18n="perf.p1.desc">Compila en un único ejecutable nativo frente a los más de 200 MB de un paquete Electron completo.</p>
+          </div>
+          <div class="perf-card reveal">
+            <div class="perf-metric">1 MiB</div>
+            <h3 data-i18n="perf.p2.title">Streaming constante</h3>
+            <p data-i18n="perf.p2.desc">Buffer fijo de 1 MiB con cálculo decimal de velocidad (MB/s) y tiempo estimado (ETA) en tiempo real.</p>
+          </div>
+          <div class="perf-card reveal">
+            <div class="perf-metric">128 GB</div>
+            <h3 data-i18n="perf.p3.title">Umbral de seguridad</h3>
+            <p data-i18n="perf.p3.desc">Detecta imágenes de Windows, ausencia de tabla MBR/GPT/ISO-9660 y unidades grandes antes de tocar un solo sector.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATS & THEMES EXPLORER -->
+    <section id="formatos" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="fmt.kicker">ECOSISTEMA</span>
+          <h2 data-i18n="fmt.title">16 formatos compatibles y 6 paletas de color</h2>
+        </div>
+
+        <div class="explorer-panel reveal">
+          <div class="filter-bar" role="group" aria-label="Filtrar formatos">
+            <button type="button" class="filter-pill active" data-filter="all" data-i18n="fmt.all">Todos (16)</button>
+            <button type="button" class="filter-pill" data-filter="raw" data-i18n="fmt.raw">Imágenes directas</button>
+            <button type="button" class="filter-pill" data-filter="compressed" data-i18n="fmt.compressed">Comprimidos</button>
+            <button type="button" class="filter-pill" data-filter="disk" data-i18n="fmt.disk">Discos y VM</button>
+          </div>
+
+          <ul class="format-chips" id="format-list">
+            <li data-cat="raw">.iso</li>
+            <li data-cat="raw">.img</li>
+            <li data-cat="raw">.raw</li>
+            <li data-cat="raw">.bin</li>
+            <li data-cat="raw">.rpi-sdimg</li>
+            <li data-cat="raw">.sdcard</li>
+            <li data-cat="raw">.wic</li>
+            <li data-cat="raw">.hddimg</li>
+            <li data-cat="compressed">.gz</li>
+            <li data-cat="compressed">.xz</li>
+            <li data-cat="compressed">.bz2</li>
+            <li data-cat="compressed">.zip</li>
+            <li data-cat="disk">.dmg</li>
+            <li data-cat="disk">.vhd</li>
+            <li data-cat="disk">.dsk</li>
+            <li data-cat="disk">.etch</li>
+          </ul>
+
+          <div class="themes-strip">
+            <span class="strip-label" data-i18n="fmt.themesLabel">Paletas incluidas:</span>
+            <span class="theme-dot-pill"><i style="--bg:#110f0d;--ac:#e86a33"></i>Ferri Dark</span>
+            <span class="theme-dot-pill"><i style="--bg:#0e131a;--ac:#38bdf8"></i>Nordic Slate</span>
+            <span class="theme-dot-pill"><i style="--bg:#0c1411;--ac:#10b981"></i>Emerald Dark</span>
+            <span class="theme-dot-pill"><i style="--bg:#faf7f4;--ac:#e86a33"></i>Ferri Light</span>
+            <span class="theme-dot-pill"><i style="--bg:#f4f7fb;--ac:#2563eb"></i>Paper Blue</span>
+            <span class="theme-dot-pill"><i style="--bg:#f3f7f4;--ac:#059669"></i>Sage Light</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- START CTA -->
+    <section id="empezar" class="section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-copy">
+            <h2 data-i18n="start.title">Empieza a grabar con FerriFlash hoy</h2>
+            <p data-i18n="start.desc">Compila el proyecto en Rust para Linux, macOS o Windows con un solo comando de Cargo.</p>
+          </div>
+          <div class="code-box">
+            <code>cargo build --release &amp;&amp; ./target/release/ferriflash</code>
+          </div>
+          <div class="platform-badges">
+            <span>Linux (Wayland / X11)</span>
+            <span>macOS (Apple Silicon &amp; Intel)</span>
+            <span>Windows 10 / 11</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FerriFlash v0.1.0</strong> — <span data-i18n="footer.tagline">Grabador de imágenes de SO 100% en Rust con egui y AnimateIcons.</span></p>
+      <p class="footer-meta">MIT / Apache-2.0</p>
+    </div>
+  </footer>
+
+  <!-- Native Dialog Lightbox with closedby="any" + Safari fallback -->
+  <dialog id="lightbox" class="lightbox-dialog" closedby="any" aria-label="Vista ampliada de captura">
+    <form method="dialog" class="lightbox-header">
+      <span id="lightbox-caption"></span>
+      <button type="submit" class="icon-btn" aria-label="Cerrar vista ampliada">✕</button>
+    </form>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

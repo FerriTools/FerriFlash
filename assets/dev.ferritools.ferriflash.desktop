@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=FerriFlash
+Comment=Cross-platform OS image flasher in pure Rust
+Exec=ferriflash
+Icon=dev.ferritools.ferriflash
+Terminal=false
+Categories=Utility;System;
+StartupWMClass=dev.ferritools.ferriflash
