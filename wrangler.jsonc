@@ -1,0 +1,13 @@
+{
+  "name": "ferriflash",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./landing"
+  },
+  "routes": [
+    {
+      "pattern": "flash.ferritools.dev",
+      "custom_domain": true
+    }
+  ]
+}
