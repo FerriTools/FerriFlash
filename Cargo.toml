@@ -8,19 +8,19 @@ description = "FerriFlash — Cross-platform OS image flasher built in pure Rust
 eframe = "0.38"
 egui = "0.38"
 animateicons = { version = "0.1.2", default-features = false, features = ["lucide", "egui"] }
-rfd = "0.15"
+rfd = "0.18"
 image = { version = "0.25", default-features = false, features = ["png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 directories = "6"
 thiserror = "2"
-sha2 = "0.10"
-flate2 = "1.1"
+sha2 = "0.11"
+flate2 = "1.2"
 bzip2-rs = "0.1"
 lzma-rs = "0.3"
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 ureq = "3"
-base64 = "0.22"
+base64 = "0.23"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 winit = "0.30"
